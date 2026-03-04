@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>祝友文 - 个人简历</title>
+  <style>
+    :root {
+      --bg: #eef3ff;
+      --card: rgba(255, 255, 255, 0.86);
+      --text: #1f2a37;
+      --muted: #5b6470;
+      --primary: #2563eb;
+      --primary-2: #1d4ed8;
+      --border: #dbe4ff;
+      --shadow: 0 16px 36px rgba(30, 64, 175, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 8% 10%, #dbeafe 0 14%, transparent 15%),
+        radial-gradient(circle at 90% 12%, #bfdbfe 0 12%, transparent 13%),
+        linear-gradient(180deg, #eff4ff, #f8fbff 45%, #eef3ff);
+      line-height: 1.72;
+      padding: 26px 0;
+    }
+
+    .container {
+      width: min(1040px, 94vw);
+      margin: 0 auto;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(5px);
+      background: var(--card);
+    }
+
+    .header {
+      padding: 34px 38px;
+      background: linear-gradient(130deg, #1d4ed8 0%, #2563eb 50%, #60a5fa 100%);
+      color: #fff;
+      position: relative;
+      isolation: isolate;
+    }
+
+    .header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 85% 20%, rgba(255,255,255,0.34), transparent 34%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .header-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 36px;
+      letter-spacing: 0.5px;
+    }
+
+    .subtitle { margin-top: 6px; font-size: 16px; opacity: 0.96; }
+
+    .quick-meta {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .meta-chip {
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.36);
+    }
+
+    .photo-shell {
+      width: 148px;
+      height: 182px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 3px solid rgba(255,255,255,0.78);
+      box-shadow: 0 16px 30px rgba(0,0,0,0.26);
+      background: #fff;
+      flex-shrink: 0;
+    }
+
+    .photo-shell img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .main {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      padding: 18px;
+      background: linear-gradient(180deg, rgba(239,246,255,.6), rgba(255,255,255,.7));
+    }
+
+    .col {
+      background: #fff;
+      border: 1px solid #e5edff;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .h2-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--primary);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.16);
+    }
+
+    p { margin: 6px 0; }
+    ul, ol { margin: 8px 0 0 18px; padding: 0; }
+    li { margin: 5px 0; }
+    .item-title { font-weight: 700; }
+    .meta { color: var(--muted); font-size: 14px; }
+
+    .project-list > li {
+      margin: 12px 0;
+      padding: 10px 10px 10px 6px;
+      border-radius: 10px;
+      background: #f8fbff;
+      border: 1px solid #e8efff;
+      list-style-position: outside;
+    }
+
+    .project-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .award-badge {
+      font-size: 12px;
+      color: #92400e;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 999px;
+      padding: 2px 10px;
+      white-space: nowrap;
+    }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .tag {
+      background: #eff6ff;
+      color: #1e40af;
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 13px;
+    }
+
+    a { color: var(--primary-2); text-decoration: none; word-break: break-all; }
+    a:hover { text-decoration: underline; }
+
+    @media (max-width: 920px) {
+      .main { grid-template-columns: 1fr; }
+      .header-wrap { flex-direction: column-reverse; align-items: flex-start; }
+      .photo-shell { width: 120px; height: 148px; }
+      .header { padding: 24px 22px; }
+      h1 { font-size: 30px; }
+    }
+  </style>
+</head>
+<body>
+  <article class="container">
+    <header class="header">
+      <div class="header-wrap">
+        <div>
+          <h1>个人简历 · 祝友文</h1>
+          <div class="subtitle">机器人工程在读｜HarmonyOS / Flutter / 嵌入式开发</div>
+          <div class="quick-meta">
+            <span class="meta-chip">📍 西安</span>
+            <span class="meta-chip">📞 18291460371</span>
+            <span class="meta-chip">✉️ 3403938458@qq.com</span>
+          </div>
+        </div>
+        <div class="photo-shell">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 520'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1' y1='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23dbeafe'/%3E%3Cstop offset='100%25' stop-color='%23bfdbfe'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='420' height='520' fill='url(%23g)'/%3E%3Ccircle cx='210' cy='180' r='82' fill='%2393c5fd'/%3E%3Crect x='105' y='275' width='210' height='150' rx='70' fill='%2393c5fd'/%3E%3Ctext x='210' y='470' text-anchor='middle' font-size='24' fill='%231e3a8a' font-family='Arial'%3E祝友文%3C/text%3E%3C/svg%3E" alt="祝友文个人照片" />
+        </div>
+      </div>
+    </header>
+
+    <section class="main">
+      <div class="col">
+        <h2><span class="h2-dot"></span>👤 个人信息</h2>
+        <p><strong>姓名：</strong>祝友文　<strong>性别：</strong>男</p>
+        <p><strong>电话：</strong>18291460371</p>
+        <p><strong>邮箱：</strong><a href="mailto:3403938458@qq.com">3403938458@qq.com</a></p>
+
+        <h2><span class="h2-dot"></span>🎓 教育背景</h2>
+        <div class="item-title">西京学院 · 机器人工程</div>
+        <div class="meta">2023.09 - 至今</div>
+        <ul>
+          <li>主修课程：Python、自动控制原理、模拟电路、现代控制理论、ROS 操作系统。</li>
+          <li>学术亮点：Python、模电、自动控制原理等核心课程满绩；获国家励志奖学金。</li>
+        </ul>
+
+        <h2><span class="h2-dot"></span>🛠️ 技术能力</h2>
+        <div class="tags">
+          <span class="tag">HarmonyOS 开发</span>
+          <span class="tag">Flutter</span>
+          <span class="tag">ArkTS</span>
+          <span class="tag">嵌入式开发</span>
+          <span class="tag">嘉立创 EDA</span>
+          <span class="tag">Blender</span>
+          <span class="tag">UG</span>
+          <span class="tag">GameMaker</span>
+          <span class="tag">AIGC 工具链</span>
+        </div>
+      </div>
+
+      <div class="col">
+        <h2><span class="h2-dot"></span>🚀 项目经历</h2>
+        <ol class="project-list">
+          <li>
+            <div class="project-head">
+              <div class="item-title">鸿蒙应用：经历·Farewell</div>
+              <span class="award-badge">🏅 2025 鸿蒙创新赛校园星火奖</span>
+            </div>
+            旅行记忆应用，以地图经纬度精准记录足迹与多元故事，支持协同记录、分享、时光信箱、一键导航等功能。
+          </li>
+          <li>
+            <div class="item-title">鸿蒙应用：吃了吗</div>
+            基于 ArkTS 开发的饮食记录与分析工具，整合随机选餐、食物记录、定时提醒，智能分析饮食习惯、营养平衡和消费趋势，输出个性化建议与可视化数据。
+          </li>
+          <li>
+            <div class="project-head">
+              <div class="item-title">嵌入式项目：智慧药盒</div>
+              <span class="award-badge">🥉 嵌入式系统与设计竞赛西北赛区三等奖</span>
+            </div>
+            基于 Hi3861V100 的多功能定时提醒系统，支持手机 App 控制药盒状态，实时监测并提示服药情况，外壳为自主设计。
+          </li>
+          <li>
+            <div class="item-title">超级剪切板</div>
+            一款支持云端同步的智能剪贴板管理应用，AI 分析文本内容并智能生成提示词，支持取件码/验证码提取和网页一键打开。
+          </li>
+          <li>
+            <div class="item-title">打印费用计算器</div>
+            方便打印店计算打印费用，并且将计算记录无感同步到飞书多维表格。
+          </li>
+        </ol>
+
+        <h2><span class="h2-dot"></span>🏆 竞赛获奖</h2>
+        <ul>
+          <li>2025 鸿蒙创新赛校园星火奖</li>
+          <li>AdventureX Kimi vibe coding 赛道三等奖</li>
+          <li>全球校园人工智能算法精英大赛 国家二等奖</li>
+          <li>中国机器人大赛暨 RoboCup 机器人世界杯中国赛 国家三等奖</li>
+          <li>华为嵌入式大赛西北赛区 36 强</li>
+        </ul>
+
+        <h2><span class="h2-dot"></span>📜 证书与认证</h2>
+        <ul>
+          <li>HarmonyOS 应用开发者基础认证</li>
+          <li>华为云鸿蒙应用入门级开发者认证</li>
+          <li>华为耀星校园大使、华为云校园大使</li>
+        </ul>
+
+        <h2><span class="h2-dot"></span>🔗 项目链接</h2>
+        <ul>
+          <li>个人主页：<a href="https://github.com/chendi126" target="_blank" rel="noreferrer">https://github.com/chendi126</a></li>
+          <li>个人网站：<a href="https://huanyingqingyin.online" target="_blank" rel="noreferrer">https://huanyingqingyin.online</a></li>
+          <li>打印费用计算器：<a href="https://github.com/chendi126/printflutter" target="_blank" rel="noreferrer">https://github.com/chendi126/printflutter</a></li>
+          <li>鸿蒙物联网软件项目：<a href="https://github.com/chendi126/harmonyOS-TCP.git" target="_blank" rel="noreferrer">https://github.com/chendi126/harmonyOS-TCP.git</a></li>
+          <li>比赛团队网页：<a href="http://huanyingqingyin.online:3002" target="_blank" rel="noreferrer">http://huanyingqingyin.online:3002</a></li>
+        </ul>
+      </div>
+    </section>
+  </article>
+</body>
+</html>
